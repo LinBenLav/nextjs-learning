@@ -9,10 +9,11 @@
         }
       }
     </script>
-    <!-- Babel Standalone -->
+    <!-- Babel & Tailwind CSS Standalone -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script src="https://unpkg.com/@babel/standalone@latest/babel.min.js"></script>
   </head>
-  <body>
+  <body class="bg-slate-50 text-slate-800 antialiased">
     <div id="app"></div>
     <script type="text/babel" data-type="module" data-presets="react">
       import React from 'react';
@@ -21,16 +22,50 @@
       let random = ['React', 'Vue', 'Angular'];
 
       function Header( {title} ) {
-        return <h1>{title}</h1>;
+        return <h1 className="text-3xl font-bold tracking-tight text-slate-900">{title}</h1>;
       }
       
       function HomePage() {
+        const names = ['Ada Lovelace', 'Grace Hopper', 'Margaret Hamilton'];
+      
+        const [likeCount, setLikeCount] = React.useState(0);
+        const [hoverCount, setHoverCount] = React.useState(0);
+
+        function handleClick() {
+          console.log("increment like count!");
+          setLikeCount(likeCount + 1);
+        }
+
+        function onHover() {
+          console.log("hovered!");
+          setHoverCount(hoverCount + 1);
+        }
+
         return (
-          <div>
-            <Header title="React" />
-            <Header title="Vue" />
-            <Header title="Angular" />
-          </div>
+          <main className="min-h-screen flex items-center justify-center p-6">
+            <div className="w-full max-w-md bg-white rounded-2xl shadow-sm ring-1 ring-slate-200 p-8 space-y-6">
+              <Header title="Develop. Preview. Ship." />
+              <ul className="divide-y divide-slate-100 rounded-lg border border-slate-200">
+                {names.map((name) => (
+                  <li key={name} className="px-4 py-3">{name}</li>
+                ))}
+              </ul>
+              <div className="flex gap-3">
+                <button
+                  onClick={handleClick}
+                  className="flex-1 rounded-lg bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 active:scale-95 transition"
+                >
+                  Like: {likeCount}
+                </button>
+                <button
+                  onMouseOver={onHover}
+                  className="flex-1 rounded-lg border border-slate-300 px-4 py-2 font-medium hover:bg-slate-100 transition"
+                >
+                  Hover: {hoverCount}
+                </button>
+              </div>
+            </div>
+          </main>
         );
       }
       
